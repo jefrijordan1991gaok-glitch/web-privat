@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Akses Privat</title>
+  <style>
+    body { margin:0; font-family: Arial; }
+    #login { 
+      height:100vh; 
+      display:flex; 
+      justify-content:center; 
+      align-items:center; 
+      flex-direction:column;
+    }
+    iframe {
+      width:100%;
+      height:100vh;
+      border:none;
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="login">
+  <h2>Masukkan Password</h2>
+  <input type="password" id="pass">
+  <button onclick="cek()">Masuk</button>
+</div>
+
+<iframe id="app" src="https://opal.google/app/1GsIhO8nyH4Cs9cYCTcoBE7bmYmEiHH2d"></iframe>
+
+<script>
+function cek(){
+  const passwordBenar = "325426";
+  const input = document.getElementById("pass").value;
+
+  if(input === passwordBenar){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("app").style.display = "block";
+  } else {
+    alert("Password salah");
+  }
+}
+</script>
+
+</body>
+</html>
